@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+export default function Login(){const [password,setPassword]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw Error(d.error);window.location.href="/dashboard"}catch(e){setError(e instanceof Error?e.message:"Login failed")}finally{setBusy(false)}}
+return <main className="login"><form className="panel loginbox" onSubmit={submit}><div className="brand">◈ NexusAI</div><h1>Welcome back</h1><p>Sign in to your analytics workspace.</p><label htmlFor="password">Demo password</label><input id="password" type="password" required value={password} onChange={e=>setPassword(e.target.value)}/>{error&&<p role="alert">{error}</p>}<button disabled={busy}>{busy?"Signing in…":"Sign in"}</button><small>Use the demo password configured by the project owner.</small></form></main>}
