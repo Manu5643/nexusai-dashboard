@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import { useState } from "react";
 import { filterRows, money } from "@/lib/data";
 export default function Table(){const [q,setQ]=useState("");const [status,setStatus]=useState("All");const [sort,setSort]=useState("revenue");const [page,setPage]=useState(1);const data=filterRows(q,status,sort);const pages=Math.max(1,Math.ceil(data.length/4));const current=Math.min(page,pages);
